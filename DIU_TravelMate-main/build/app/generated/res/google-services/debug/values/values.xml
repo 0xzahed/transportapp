@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gcm_defaultSenderId" translatable="false">865413201254</string>
+    <string name="google_api_key" translatable="false">AIzaSyC30Aw5v68FxBrNQhOfbSGR8d9XTEnv1qw</string>
+    <string name="google_app_id" translatable="false">1:865413201254:android:1e17351f7e78774e0d1ca7</string>
+    <string name="google_crash_reporting_api_key" translatable="false">AIzaSyC30Aw5v68FxBrNQhOfbSGR8d9XTEnv1qw</string>
+    <string name="google_storage_bucket" translatable="false">travelmate-app-ba8dd.firebasestorage.app</string>
+    <string name="project_id" translatable="false">travelmate-app-ba8dd</string>
+</resources>
