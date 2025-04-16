@@ -295,7 +295,7 @@ class DrawerD extends StatelessWidget {
     VoidCallback onTap,
   ) {
     return ListTile(
-      leading: Icon(icon, color: iconColor, size: 24), // Match icon size
+      leading: Icon(icon, color: iconColor, size: 24), 
       title: Text(title, style: TextStyle(color: textColor)),
       onTap: onTap,
     );

@@ -23,18 +23,14 @@ class _FeedbackPageState extends State<FeedbackPage> {
   @override
   void initState() {
     super.initState();
-    // --- Optional: Prefill email if user is logged in ---
-    // Use WidgetsBinding to ensure context is available and provider is ready
+
     WidgetsBinding.instance.addPostFrameCallback((_) {
       // Use context.read as we only need the value once initially
       final userProvider = context.read<UserDataProvider>();
       if (userProvider.isLoggedIn && userProvider.userProfile?.email != null) {
         _emailController.text = userProvider.userProfile!.email;
       }
-      // Alternatively, get email directly from FirebaseAuth if provider isn't setup globally yet
-      // else if (FirebaseAuth.instance.currentUser?.email != null) {
-      //   _emailController.text = FirebaseAuth.instance.currentUser!.email!;
-      // }
+
     });
     // ----------------------------------------------------
   }
@@ -51,7 +47,7 @@ class _FeedbackPageState extends State<FeedbackPage> {
   Future<void> _submitFeedback() async {
     // Validate the form first
     if (!_formKey.currentState!.validate()) {
-      return; // If validation fails, do nothing
+      return;
     }
 
     // Show loading indicator
@@ -61,20 +57,20 @@ class _FeedbackPageState extends State<FeedbackPage> {
 
     final email = _emailController.text.trim();
     final message = _messageController.text.trim();
-    final userId = FirebaseAuth.instance.currentUser?.uid; // Get current user ID if logged in
+    final userId = FirebaseAuth.instance.currentUser?.uid; 
 
     try {
       // Add data to Firestore 'feedback' collection
       await FirebaseFirestore.instance.collection('feedback').add({
         'email': email,
         'message': message,
-        'timestamp': FieldValue.serverTimestamp(), // Add a server timestamp
-        'userId': userId, // Store user ID (null if not logged in, though rules prevent this)
-        'status': 'New', // Optional: Add a status field
+        'timestamp': FieldValue.serverTimestamp(), 
+        'userId': userId, 
+        'status': 'New', 
       });
 
       // Show success message
-      if (mounted) { // Check if the widget is still in the tree
+      if (mounted) { 
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text('Feedback submitted successfully! Thank you.'),
@@ -84,8 +80,8 @@ class _FeedbackPageState extends State<FeedbackPage> {
         // Clear the fields after successful submission
         _emailController.clear();
         _messageController.clear();
-        // Optional: Navigate back
-        // Navigator.pop(context);
+        
+       
       }
     } catch (e) {
       print("Error submitting feedback: $e");
@@ -114,12 +110,12 @@ class _FeedbackPageState extends State<FeedbackPage> {
       appBar: AppBar(
         title: const Text('Submit Feedback'),
       ),
-      body: SingleChildScrollView( // Allows scrolling if content overflows
+      body: SingleChildScrollView( 
         padding: const EdgeInsets.all(16.0),
-        child: Form( // Use a Form widget for validation
+        child: Form( 
           key: _formKey,
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch, // Make button stretch
+            crossAxisAlignment: CrossAxisAlignment.stretch, 
             children: <Widget>[
               Text(
                 "We appreciate your feedback! Please let us know your thoughts.",
@@ -146,7 +142,8 @@ class _FeedbackPageState extends State<FeedbackPage> {
                   if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(value)) {
                     return 'Please enter a valid email address';
                   }
-                  return null; // Return null if valid
+                  return null; 
+                  
                 },
               ),
               const SizedBox(height: 16),
@@ -158,10 +155,13 @@ class _FeedbackPageState extends State<FeedbackPage> {
                   labelText: 'Your Feedback / Message',
                   hintText: 'Enter your message here...',
                   border: OutlineInputBorder(),
-                  alignLabelWithHint: true, // Better alignment for multi-line
+                  alignLabelWithHint: true,
+                  
                 ),
-                maxLines: 5, // Allow multiple lines for the message
-                textInputAction: TextInputAction.newline, // Suggest multi-line input
+                maxLines: 5, 
+                
+                textInputAction: TextInputAction.newline, 
+                
                 validator: (value) {
                   if (value == null || value.trim().isEmpty) {
                     return 'Please enter your feedback message';
@@ -169,7 +169,7 @@ class _FeedbackPageState extends State<FeedbackPage> {
                   if (value.trim().length < 10) {
                     return 'Please provide a bit more detail (min 10 chars)';
                   }
-                  return null; // Return null if valid
+                  return null; 
                 },
               ),
               const SizedBox(height: 24),
@@ -179,8 +179,7 @@ class _FeedbackPageState extends State<FeedbackPage> {
                 style: ElevatedButton.styleFrom(
                   padding: const EdgeInsets.symmetric(vertical: 12),
                   textStyle: const TextStyle(fontSize: 18),
-                  // backgroundColor: Theme.of(context).colorScheme.primary, // Use theme color
-                  // foregroundColor: Theme.of(context).colorScheme.onPrimary,
+                  
                 ),
                 // Disable button and show loading indicator while submitting
                 onPressed: _isLoading ? null : _submitFeedback,

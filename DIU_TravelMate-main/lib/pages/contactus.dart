@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:icons_plus/icons_plus.dart'; // Using icons_plus
+import 'package:icons_plus/icons_plus.dart';
 
 class ContactUsSimplePage extends StatelessWidget {
   const ContactUsSimplePage({super.key});
@@ -8,7 +8,7 @@ class ContactUsSimplePage extends StatelessWidget {
   Widget build(BuildContext context) {
     // --- !! REPLACE WITH YOUR ACTUAL CONTACT DETAILS !! ---
     const String contactEmail = "support@travelmateapp.com";
-    const String contactPhone = "+8801744546898"; // Example BD Number format
+    const String contactPhone = "+8801744546898"; 
     const String contactAddress = "123 App Street, Ashulia, Dhaka, Bangladesh";
     const String contactWebsite = "www.travelmateapp.com";
     // -------------------------------------------------------
@@ -18,23 +18,23 @@ class ContactUsSimplePage extends StatelessWidget {
         title: const Text('Contact Us'),
         elevation: 1,
       ),
-      body: ListView( // Use ListView for potential scrolling
+      body: ListView( 
         padding: const EdgeInsets.all(16.0),
         children: <Widget>[
-          // --- Email ---
+         
           _buildContactTile(
             context: context,
-            icon: Iconsax.direct_right_outline, // Or Icons.email_outlined
-            title: 'Email', // Simplified title
+            icon: Iconsax.direct_right_outline, 
+            title: 'Email', 
             subtitle: contactEmail,
           ),
-          const Divider(), // Separator
+          const Divider(),
 
           // --- Phone ---
           _buildContactTile(
             context: context,
-            icon: Iconsax.call_outline, // Or Icons.phone_outlined
-            title: 'Phone', // Simplified title
+            icon: Iconsax.call_outline,
+            title: 'Phone', 
             subtitle: contactPhone,
           ),
           const Divider(),
@@ -42,8 +42,8 @@ class ContactUsSimplePage extends StatelessWidget {
           // --- Address ---
           _buildContactTile(
             context: context,
-            icon: Iconsax.location_outline, // Or Icons.location_on_outlined
-            title: 'Office Address', // Simplified title
+            icon: Iconsax.location_outline, 
+            title: 'Office Address', 
             subtitle: contactAddress,
           ),
           const Divider(),
@@ -51,8 +51,8 @@ class ContactUsSimplePage extends StatelessWidget {
           // --- Website ---
           _buildContactTile(
             context: context,
-            icon: Iconsax.global_outline, // Or Icons.language_outlined
-            title: 'Website', // Simplified title
+            icon: Iconsax.global_outline, 
+            title: 'Website', 
             subtitle: contactWebsite,
           ),
 

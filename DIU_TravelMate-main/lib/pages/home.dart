@@ -2,9 +2,9 @@ import 'dart:async';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:tarvel_mate/pages/bookingcard.dart';
-import 'package:tarvel_mate/pages/design_tm.dart';
-import 'package:tarvel_mate/utils/constants/colors.dart';
-import 'package:tarvel_mate/pages/notifications_page.dart';
+//import 'package:tarvel_mate/pages/design_tm.dart';
+//import 'package:tarvel_mate/utils/constants/colors.dart';
+//import 'package:tarvel_mate/pages/notifications_page.dart';
 
 class Home extends StatefulWidget {
   const Home({super.key});
@@ -59,19 +59,6 @@ class _HomeState extends State<Home> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text(
-          "Travel Mate",
-          style: TextStyle(
-            color: Colors.black,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-        backgroundColor: Colors.white,
-        elevation: 0.5,
-        
-        // ✅ Notification icon deleted
-      ),
       body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.all(20),
